@@ -1,0 +1,23 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "settings"]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "rest-framework",
+    "django",
+    "first-party",
+    "local-folder",
+]
+
+[tool.ruff.lint.isort.sections]
+rest-framework = ["rest_framework"]
+django = ["django"]

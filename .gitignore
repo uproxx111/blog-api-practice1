@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+settings/.env
+db.sqlite3
+logs/*
+!logs/.gitkeep
+.ruff_cache/
+.idea/
+.vscode/

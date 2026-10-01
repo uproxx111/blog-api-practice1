@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" font-family="Arial, sans-serif" font-size="13">
+  <rect width="980" height="640" fill="#ffffff"/>
+  <defs>
+    <marker id="many" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L10,6 L0,12" fill="none" stroke="#444" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- User -->
+  <g>
+    <rect x="30" y="40" width="250" height="190" fill="#eef4ff" stroke="#3b6fd1" stroke-width="2" rx="6"/>
+    <rect x="30" y="40" width="250" height="30" fill="#3b6fd1" rx="6"/>
+    <text x="155" y="61" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">auths.User</text>
+    <text x="42" y="95">id  (PK)</text>
+    <text x="42" y="117">email  (unique)</text>
+    <text x="42" y="139">first_name  (max 50)</text>
+    <text x="42" y="161">last_name  (max 50)</text>
+    <text x="42" y="183">is_active  (default True)</text>
+    <text x="42" y="205">is_staff  (default False)</text>
+  </g>
+
+  <!-- Category -->
+  <g>
+    <rect x="690" y="40" width="250" height="110" fill="#eefaf0" stroke="#2f9e44" stroke-width="2" rx="6"/>
+    <rect x="690" y="40" width="250" height="30" fill="#2f9e44" rx="6"/>
+    <text x="815" y="61" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">blog.Category</text>
+    <text x="702" y="95">id  (PK)</text>
+    <text x="702" y="117">name  (unique, max 100)</text>
+    <text x="702" y="139">slug  (unique)</text>
+  </g>
+
+  <!-- Post -->
+  <g>
+    <rect x="340" y="190" width="300" height="250" fill="#fff8e8" stroke="#e08e0b" stroke-width="2" rx="6"/>
+    <rect x="340" y="190" width="300" height="30" fill="#e08e0b" rx="6"/>
+    <text x="490" y="211" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">blog.Post</text>
+    <text x="352" y="245">id  (PK)</text>
+    <text x="352" y="267">author_id  (FK -> User, CASCADE)</text>
+    <text x="352" y="289">title  (max 200)</text>
+    <text x="352" y="311">slug  (unique)</text>
+    <text x="352" y="333">body</text>
+    <text x="352" y="355">category_id  (FK -> Category, SET_NULL, null)</text>
+    <text x="352" y="377">status  (draft / published)</text>
+    <text x="352" y="399">created_at  (auto on create)</text>
+    <text x="352" y="421">updated_at  (auto on save)</text>
+  </g>
+
+  <!-- Tag -->
+  <g>
+    <rect x="690" y="270" width="250" height="110" fill="#fdeef6" stroke="#c2255c" stroke-width="2" rx="6"/>
+    <rect x="690" y="270" width="250" height="30" fill="#c2255c" rx="6"/>
+    <text x="815" y="291" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">blog.Tag</text>
+    <text x="702" y="325">id  (PK)</text>
+    <text x="702" y="347">name  (unique, max 50)</text>
+    <text x="702" y="369">slug  (unique)</text>
+  </g>
+
+  <!-- Comment -->
+  <g>
+    <rect x="340" y="500" width="300" height="120" fill="#f3eefb" stroke="#7048e8" stroke-width="2" rx="6"/>
+    <rect x="340" y="500" width="300" height="30" fill="#7048e8" rx="6"/>
+    <text x="490" y="521" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">blog.Comment</text>
+    <text x="352" y="553">id  (PK)    post_id  (FK -> Post, CASCADE)</text>
+    <text x="352" y="575">author_id  (FK -> User, CASCADE)</text>
+    <text x="352" y="597">body    created_at  (auto on create)</text>
+  </g>
+
+  <!-- Relations -->
+  <g stroke="#444" stroke-width="1.5" fill="none">
+    <path d="M280,140 L340,260" marker-end="url(#many)"/>
+    <path d="M690,110 L640,300" marker-end="url(#many)"/>
+    <path d="M640,330 L690,330" marker-end="url(#many)"/>
+    <path d="M490,500 L490,440" marker-end="url(#many)"/>
+    <path d="M155,230 L155,560 L340,560" marker-end="url(#many)"/>
+  </g>
+  <text x="285" y="190" fill="#444">1 : N  (author)</text>
+  <text x="650" y="205" fill="#444">1 : N</text>
+  <text x="648" y="322" fill="#444" font-size="11">N : M</text>
+  <text x="500" y="474" fill="#444">1 : N</text>
+  <text x="165" y="400" fill="#444">1 : N  (author)</text>
+</svg>
